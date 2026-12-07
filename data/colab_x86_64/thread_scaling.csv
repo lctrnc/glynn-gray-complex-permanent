@@ -1,0 +1,5 @@
+device,thermal,source_sha256,simd,N,M,scheduler,threads,reps,med_s,min_s,max_s,speedup_vs_1T,efficiency_pct,med_MT_per_s
+Colab_x86_64,cloud_vm,1eb2a73bef3b430f9b1036a09fc955f0fca0bd30e916439a2faf27f1cf9fa301,x86_AVX2_f64x4,22,484,static,1,5,0.091723,0.091172,0.098536,1.000,100.00,22.864
+Colab_x86_64,cloud_vm,1eb2a73bef3b430f9b1036a09fc955f0fca0bd30e916439a2faf27f1cf9fa301,x86_AVX2_f64x4,22,484,atomic_tile,1,5,0.089197,0.088327,0.090325,1.000,100.00,23.511
+Colab_x86_64,cloud_vm,1eb2a73bef3b430f9b1036a09fc955f0fca0bd30e916439a2faf27f1cf9fa301,x86_AVX2_f64x4,22,484,static,2,5,0.068913,0.067408,0.083836,1.331,66.55,30.432
+Colab_x86_64,cloud_vm,1eb2a73bef3b430f9b1036a09fc955f0fca0bd30e916439a2faf27f1cf9fa301,x86_AVX2_f64x4,22,484,atomic_tile,2,5,0.074678,0.074436,0.074902,1.194,59.72,28.083
