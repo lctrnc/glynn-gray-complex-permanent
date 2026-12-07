@@ -1,0 +1,7 @@
+compiler=g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+Architecture: x86_64
+Model name: Intel(R) Xeon(R) CPU @ 2.20GHz
+CPU(s): 2 (1 core per socket, 2 threads per core)
+SIMD Flags: sse2 avx avx2 fma
+L1d cache: 32 KiB | L2 cache: 256 KiB | L3 cache: 55 MiB
+Hypervisor: KVM (Google Colab cloud VM)
