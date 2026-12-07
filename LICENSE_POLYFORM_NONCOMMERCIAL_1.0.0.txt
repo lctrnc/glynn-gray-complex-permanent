@@ -1,0 +1,247 @@
+# PolyForm Noncommercial License 1.0.0
+
+<https://polyformproject.org/licenses/noncommercial/1.0.0>
+
+## Acceptance
+
+In order to get any license under these terms, you must agree
+to them as both strict obligations and conditions to all
+your licenses.
+
+## Copyright License
+
+The licensor grants you a copyright license for the
+software to do everything you might do with the software
+that would otherwise infringe the licensor's copyright
+in it for any permitted purpose.  However, you may
+only distribute the software according to Distribution
+License and make changes or new works based on the software
+according to Changes and New Works License.
+
+## Distribution License
+
+The licensor grants you an additional copyright license
+to distribute copies of the software.  Your license
+to distribute covers distributing the software with
+changes and new works permitted by Changes and New Works
+License.
+
+## Notices
+
+You must ensure that anyone who gets a copy of any part of
+the software from you also gets a copy of these terms or the
+URL for them above, as well as copies of any plain-text lines
+beginning with `Required Notice:` that the licensor provided
+with the software.
+
+Required Notice: Copyright (c) 2026 Andres Sebastian Pirolo (ORCID: 0009-0004-3899-1222)
+
+## Changes and New Works License
+
+The licensor grants you an additional copyright license to
+make changes and new works based on the software for any
+permitted purpose.
+
+## Patent License
+
+The licensor grants you a patent license for the software that
+covers patent claims the licensor can license, or becomes able
+to license, that you would infringe by using the software.
+
+## Noncommercial Purposes
+
+Any noncommercial purpose is a permitted purpose.
+
+## Personal Uses
+
+Personal use for research, experiment, and testing for
+the benefit of public knowledge, personal study, private
+entertainment, hobby projects, amateur pursuits, or religious
+observance, without any anticipated commercial application,
+is use for a permitted purpose.
+
+## Noncommercial Organizations
+
+Use by any charitable organization, educational institution,
+public research organization, public safety or health
+organization, environmental protection organization,
+or government institution is use for a permitted purpose
+regardless of the source of funding or obligations resulting
+from the funding.
+
+## Fair Use
+
+You may have "fair use" rights for the software under the
+law. These terms do not limit them.
+
+## No Other Rights
+
+These terms do not allow you to sublicense or transfer any of
+your licenses to anyone else, or prevent the licensor from
+granting licenses to anyone else.  These terms do not imply
+any other licenses.
+
+## Patent Defense
+
+If you make any written claim that the software infringes or
+contributes to infringement of any patent, your patent license
+for the software granted under these terms ends immediately. If
+your company makes such a claim, your patent license ends
+immediately for work on behalf of your company.
+
+## Violations
+
+The first time you are notified in writing that you have
+violated any of these terms, or done anything with the software
+not covered by your licenses, your licenses can nonetheless
+continue if you come into full compliance with these terms,
+and take practical steps to correct past violations, within
+32 days of receiving notice.  Otherwise, all your licenses
+end immediately.
+
+## No Liability
+
+As far as the law allows, the software comes as is, without
+any warranty or condition, and the licensor will not be liable
+to you for any damages arising out of these terms or the use
+or nature of the software, under any kind of legal claim.
+
+## Definitions
+
+The licensor is the individual or entity offering these
+terms, and the software is the software the licensor makes
+available under these terms.
+
+You refers to the individual or entity agreeing to these
+terms.
+
+Your company is any legal entity, sole proprietorship,
+or other kind of organization that you work for, plus all
+organizations that have control over, are under the control of,
+or are under common control with that organization.  Control
+means ownership of substantially all the assets of an entity,
+or the power to direct its management and policies by vote,
+contract, or otherwise.  Control can be direct or indirect.
+
+Your licenses are all the licenses granted to you for the
+software under these terms.
+
+Use means anything you do with the software requiring one
+of your licenses.
+
+==================================================
+STATEMENT OF PRIOR ART AND ADDITIONAL LICENSE TERMS
+Aligned with PolyForm Noncommercial License 1.0.0
+==================================================
+
+Author: Andres Sebastian Pirolo
+ORCID:  0009-0004-3899-1222
+Email:  andrespirolo@gmail.com / lctrnc1@gmail.com
+DOI:    https://doi.org/10.5281/zenodo.18993830
+Repo:   https://github.com/lctrnc/glynn-gray-complex-permanent
+
+1. PERMITTED USE
+
+Academic research, independent study, education, benchmarking, validation,
+reproducibility studies, and experimental evaluation is permitted under the
+terms of the PolyForm Noncommercial License 1.0.0, provided proper
+attribution is given.
+
+==================================================
+
+2. STATEMENT OF PRIOR ART
+
+This document constitutes a formal public disclosure establishing prior art
+for the following work:
+
+  Title:    Classical Boson Sampling Simulation via Parallel Glynn-Gray
+            Complex Permanent (Version 2.5)
+
+  Files:    src/boson_permanent_v2_5.cpp
+            data/fold5_arm64/*
+            data/colab_x86_64/*
+
+  Language: C++17 (with ARM NEON and x86 AVX2/SSE2 SIMD intrinsics)
+  Target architecture: ARMv8-A / ARM64, x86_64, and portable IEEE-754 CPUs.
+  Canonical Frozen Source SHA-256: 1eb2a73bef3b430f9b1036a09fc955f0fca0bd30e916439a2faf27f1cf9fa301
+
+  Specific contributions disclosed herein:
+
+  (a) Deterministic atomic-tile parallel dispatch (tile = 2^15 Gray steps)
+      for complex permanent evaluation via the centered Nijenhuis-Wilf /
+      Glynn-Gray formula, achieving bit-exact 1T == MT thread determinism,
+      elimination of heterogeneous big.LITTLE stragglers (+29.5% at N=28 on
+      Snapdragon 8 Gen 2), and branchless periodic row-sum drift reset.
+  (b) Column-major Structure-of-Arrays (SoA) memory layout with pre-scaled
+      2*A vectors, explicit ARM NEON float64x2_t and x86 AVX2 __m256d
+      rank-one Gray update kernels, and 2-way complex product tree reduction.
+  (c) 30-seed Higham conditioning (kappa_R / kappa_G) and 128-bit binary128
+      accuracy audit across both Full Haar U(N) and Boson Sampling submatrix
+      U(M = N^2) regimes, plus cross-platform ARM64 vs. x86_64 verification
+      up to N = 30 (M = 900).
+  (d) Closed-loop thermal autopilot benchmarking protocol for reproducible
+      mobile/edge HPC permanent evaluation under strict IEEE-754 compliance.
+
+==================================================
+
+3. SCOPE OF THE LICENSE
+
+All implementations of the methods described herein -- whether in software
+or hardware -- are governed exclusively by the PolyForm Noncommercial
+License 1.0.0.
+
+This includes implementations in any programming language and on any
+programmable or dedicated hardware platform, including but not limited to
+CPU, GPU, FPGA, ASIC, or similar architectures.
+
+License applicability is determined by functional equivalence rather than
+textual similarity. The license applies to reimplementations in any
+programming language, mathematically equivalent formulations producing
+substantially similar behavior, and any system reproducing the same
+deterministic atomic-tile Glynn-Gray complex permanent architecture.
+
+There is no de minimis exception. Extraction, refactoring, translation,
+paraphrasing, or reimplementation after exposure constitutes derivative use.
+
+==================================================
+
+4. NONCOMMERCIAL RESTRICTION
+
+Any use of this work that falls outside the definition of noncommercial use,
+as defined by the PolyForm Noncommercial License 1.0.0, is not permitted
+under this license.
+
+==================================================
+
+5. COMMERCIAL AND OPERATIONAL USE
+
+Any commercial, corporate, governmental, financial, military, or
+revenue-generating use -- in whole or in part -- requires explicit written
+authorization from the author. This includes integration into commercial
+quantum simulation SDKs, photonic verification platforms, proprietary edge
+or cloud deployments, or hardware and firmware implementations.
+
+Commercial licensing contact: lctrnc1@gmail.com / andrespirolo@gmail.com
+
+==================================================
+
+6. DERIVATIVE WORKS AND FUNCTIONAL EQUIVALENCE
+
+Reimplementation, translation, refactoring, architectural modification,
+optimization, or claims of functional equivalence do not remove a work from
+the scope of the PolyForm Noncommercial License 1.0.0.
+
+==================================================
+
+7. INTELLECTUAL PROPERTY OWNERSHIP
+
+All intellectual property rights remain with the author, subject only to
+the permissions explicitly granted under the PolyForm Noncommercial
+License 1.0.0. The manuscript text is licensed separately under Creative
+Commons Attribution-NonCommercial-NoDerivatives 4.0 International
+(CC BY-NC-ND 4.0).
+
+(c) 2026 Andres Sebastian Pirolo. All rights reserved.
+Buenos Aires, Argentina
+ORCID: 0009-0004-3899-1222
+lctrnc1@gmail.com | andrespirolo@gmail.com
