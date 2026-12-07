@@ -1,0 +1,96 @@
+=============================================================
+CLASSICAL BOSON SAMPLING SIMULATION VIA PARALLEL GLYNN-GRAY
+COMPLEX PERMANENT (v2.5)
+TECHNICAL DISCLAIMER: VERIFICATION & FORENSIC AUDIT PROTOCOL
+=============================================================
+
+Author: Andres Sebastian Pirolo
+ORCID:  0009-0004-3899-1222
+Primary Contact: andrespirolo@gmail.com
+Commercial Licensing / IP: lctrnc1@gmail.com
+Concept DOI: https://doi.org/10.5281/zenodo.18993830
+Repository:  https://github.com/lctrnc/glynn-gray-complex-permanent
+
+Governing Software License: PolyForm Noncommercial License 1.0.0
+Academic Text License: Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 (CC BY-NC-ND 4.0)
+Release: Version 2.5 (Frozen Autopilot, Audited & Empirically Verified) — December 2026
+Canonical Frozen Source SHA-256: 1eb2a73bef3b430f9b1036a09fc955f0fca0bd30e916439a2faf27f1cf9fa301
+
+=============================================================
+1. PURPOSE AND VERIFICATION SCOPE
+=============================================================
+
+This document specifies the deterministic numerical signatures and
+reproducibility invariants by which independent auditors can verify the
+authentic v2.5 Parallel Glynn-Gray Complex Permanent engine and detect
+unauthorized commercial integration in proprietary quantum-optics simulators
+or cloud verification pipelines.
+
+=============================================================
+2. DETERMINISTIC & NUMERICAL SIGNATURES
+=============================================================
+
+2.1 SIGNATURE 1: BIT-EXACT THREAD INVARIANCE (1T == MT)
+--------------------------------------------------------------------------------
+Because the v2.5 engine partitions the 2^(N-1) Gray-code trajectory into
+fixed tiles of MAX_TILE_STEP = 2^15 (32,768) steps and reduces tile partial
+sums strictly in ascending tile-index order using Neumaier compensated
+summation:
+  - Under strict IEEE-754 (-ffast-math OFF, FP_CONTRACT OFF), the returned
+    complex permanent is bit-for-bit identical (|perm_1T - perm_MT| == 0.0)
+    across any thread count T >= 1 on a given ISA/libm platform.
+  - Static chunk partitioning (total / T) exhibits O(10^-12) thread-count-
+    dependent variation for N >= 20, providing an immediate black-box
+    discriminator between static chunking and deterministic atomic tiling.
+
+2.2 SIGNATURE 2: PERIODIC TILE-BOUNDARY DRIFT BOUND AT N = 30
+--------------------------------------------------------------------------------
+At N = 30 (M = 900, seed = 42, Regime B Boson Sampling submatrix):
+  - Deterministic atomic-tile evaluation (row-sum recomputation every 2^15
+    steps) yields:
+      ARM64 (Clang 23.1.0, NEON): perm = (1.26679359180895599e-29, 6.50492341536194181e-31)
+      x86_64 (GCC 13.3.0, AVX2) : perm = (1.26679359182342384e-29, 6.50492341567202901e-31)
+      Cross-platform relative agreement: 1.166e-11 (11 significant digits).
+  - Disabling row-sum refresh (static_noref) induces a reproducible relative
+    drift of 8.310e-09 (ARM64) and 1.088e-08 (x86_64) relative to the tiled
+    kernel after 2^29 incremental Gray updates.
+
+2.3 SIGNATURE 3: CANONICAL N = 8, M = 64 CROSS-PLATFORM REFERENCE
+--------------------------------------------------------------------------------
+Using the embedded SplitMix64 + Box-Muller + 2-pass Modified Gram-Schmidt
+generator (Mezzadri 2007) with seed = 50 (seed0=42 + N=8, Regime B M=64):
+  - Entry A[0][0] = (-6.28956295238057017e-02, -3.34586513568309249e-02)
+  - Glynn-Gray permanent (ARM64) : (7.90719246234900706e-08, 8.16569123461605382e-07)
+  - Glynn-Gray permanent (x86_64): (7.90719246234873177e-08, 8.16569123461607182e-07)
+  - Entry-wise matrix comparison across all 64 entries: 28/64 bit-identical,
+    max |Delta A_ij| = 5.58e-17, RMS = 1.74e-17 (libm bionic vs. glibc ULP level).
+  - Cross-platform permanent relative difference: 4.009e-15 (Glynn), 2.987e-14 (Ryser).
+
+2.4 SIGNATURE 4: HIGHAM CONDITION RATIO (kappa_R / kappa_G) INVARIANT
+--------------------------------------------------------------------------------
+Across the 30-seed canonical ensemble (seeds 10000*N + s, s = 0..29):
+  - Median Higham condition ratio kappa_R / kappa_G matches to 5-6 significant
+    digits identically on ARM64 and x86_64:
+      Regime A (full_haar):    N=8: 28.8 | N=10: 72.4 | N=12: 169.6 | N=14: 340.9 | N=16: 862.2
+      Regime B (boson_submat): N=8: 18.3 | N=10: 48.3 | N=12: 104.5 | N=14: 179.0 | N=16: 549.9
+
+=============================================================
+3. SCIENTIFIC SCOPE DISCLAIMER
+=============================================================
+
+This software computes exact complex permanents of individual N x N matrices
+in O(N * 2^(N-1)) time. Computing a single permanent does NOT constitute full
+classical Boson Sampling verification or sampling (cf. Clifford & Clifford
+2018), nor does it directly simulate Gaussian Boson Sampling (which requires
+Hafnians). All mobile N = 30 timings explicitly report both unthrottled
+performance (4.72-4.78 s) and thermally throttled repetitions (up to 47.35 s).
+
+=============================================================
+4. LEGAL AND ATTRIBUTION TERMS
+=============================================================
+
+Commercial use requires written authorization from the author. Noncommercial
+academic research and peer-review validation are governed by the PolyForm
+Noncommercial License 1.0.0.
+
+Licensing inquiries: andrespirolo@gmail.com | lctrnc1@gmail.com
