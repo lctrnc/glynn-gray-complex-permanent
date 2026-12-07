@@ -1,0 +1,2 @@
+Frozen source SHA-256: 1eb2a73bef3b430f9b1036a09fc955f0fca0bd30e916439a2faf27f1cf9fa301
+Compilation OK (strict IEEE-754, FP_CONTRACT OFF, 0 warnings).
